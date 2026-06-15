@@ -1,0 +1,369 @@
+@use "../../../rastering/definitions" as *;
+@use "../../../editor-main-view/data-views/trainrunsections.view.edgeline";
+
+::ng-deep .EditTrainrunSectionDialogHeaderSeparatorLeft {
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  border: var(--sbb-header-lean-background-color);
+  border-style: solid;
+  border-width: thin;
+  border-bottom: var(--sbb-menu-item-label);
+  border-bottom-style: solid;
+  border-bottom-width: thin;
+  transform: translate(-4px, -18px);
+}
+
+::ng-deep .EditTrainrunSectionDialogHeaderSeparatorRight {
+  width: 70px;
+  min-width: 70px;
+  max-width: 70px;
+  border: var(--sbb-header-lean-background-color);
+  border-style: solid;
+  border-width: thin;
+  border-bottom: var(--sbb-menu-item-label);
+  border-bottom-style: solid;
+  border-bottom-width: thin;
+  transform: translate(4px, -18px);
+}
+
+::ng-deep .EditTrainrunSectionDialogHeaderLeft {
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+  padding: 1px;
+  text-align: center;
+  height: 40px;
+  font-family: "SBBWeb Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+::ng-deep .EditTrainrunSectionDialogHeaderCenter {
+  width: 110px;
+  min-width: 110px;
+  max-width: 110px;
+  padding: 1px;
+  height: 40px;
+  border: 0.1px solid var(--sbb-background-color);
+}
+
+::ng-deep .EditTrainrunSectionDialogHeaderCenter.IsActive {
+  border: 0.1px solid var(--sbb-menu-item-label);
+}
+
+::ng-deep .EditTrainrunSectionDialogHeaderRight {
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+  padding: 1px;
+  text-align: center;
+  height: 40px;
+  font-family: "SBBWeb Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+::ng-deep input.NumberOfStopsInputElement {
+  background-color: var(--sbb-background-color);
+  border: 0.1px solid var(--sbb-menu-item-label);
+  border-radius: 0px;
+  width: 40px;
+  height: 28px;
+  text-align: center;
+}
+
+input.NumberOfStopsInputElement.show {
+  font-weight: bold;
+}
+
+input.NumberOfStopsInputElement:focus {
+  border: 0.1px solid var(--sbb-background-color);
+}
+
+input.NumberOfStopsInputElement.IsActive {
+  border: 0.1px solid var(--sbb-background-color);
+}
+
+::ng-deep .mainGridLayout {
+  margin: 0 0;
+  width: 550px;
+  height: 120px;
+  min-width: 550px;
+  min-height: 120px;
+  transform: translate(2px, 0px);
+}
+
+::ng-deep .mainGridLayout {
+  display: grid;
+  grid-gap: 0px;
+  grid-auto-rows: 38px;
+  grid-auto-columns: 32px;
+}
+
+::ng-deep .NodeLeftArrival {
+  grid-column: 1/5;
+  grid-row: 3;
+  &-right {
+    grid-column: 1/5;
+    grid-row: 1;
+  }
+}
+
+::ng-deep .NodeLeftDeparture {
+  grid-column: 2/6;
+  grid-row: 1;
+  &-right {
+    grid-column: 2/6;
+    grid-row: 3;
+  }
+}
+
+::ng-deep .NodeLeftLock {
+  grid-column: 2/3;
+  grid-row: 2;
+  background: var(--sbb-header-lean-background-color);
+}
+
+::ng-deep .NodeRightArrival {
+  grid-column: 14/18;
+  grid-row: 1;
+  &-right {
+    grid-column: 14/18;
+    grid-row: 3;
+  }
+}
+
+::ng-deep .NodeRightLock {
+  grid-column: 14/15;
+  grid-row: 2;
+  background: var(--sbb-header-lean-background-color);
+}
+
+::ng-deep .NodeRightDeparture {
+  grid-column: 13/17;
+  grid-row: 3;
+  &-right {
+    grid-column: 13/17;
+    grid-row: 1;
+  }
+}
+
+::ng-deep .LeftSymmetryToggle {
+  grid-column: 3;
+  grid-row: 2;
+  margin-top: 7px;
+  margin-left: 5px;
+  position: relative;
+  width: 50px;
+  height: 24px;
+}
+
+::ng-deep .RightSymmetryToggle {
+  grid-column: 15;
+  grid-row: 2;
+  margin-top: 7px;
+  margin-left: 5px;
+  position: relative;
+  width: 50px;
+  height: 24px;
+}
+
+::ng-deep .TravelTime,
+::ng-deep .TravelTime-right {
+  grid-column: 7/11;
+  grid-row: 2;
+}
+
+::ng-deep .TopTravelTime {
+  grid-column: 8/12;
+  grid-row: 1;
+  &-right {
+    grid-column: 8/12;
+    grid-row: 3;
+  }
+}
+
+::ng-deep .BottomTravelTime {
+  grid-column: 7/11;
+  grid-row: 3;
+  &-right {
+    grid-column: 7/11;
+    grid-row: 1;
+  }
+}
+
+::ng-deep .TravelTimeLock {
+  grid-column: 11;
+  grid-row: 2;
+  background: var(--sbb-header-lean-background-color);
+}
+
+::ng-deep .TopTravelTimeLock {
+  grid-column: 9;
+  grid-row: 2;
+  background: var(--sbb-header-lean-background-color);
+}
+
+::ng-deep .TravelFreqLeft {
+  grid-column: 1/5;
+  grid-row: 2;
+}
+
+::ng-deep .TravelFreqRight {
+  grid-column: 12/15;
+  grid-row: 2;
+}
+
+::ng-deep .renderer {
+  shape-rendering: geometricPrecision;
+}
+
+::ng-deep input.InputElement,
+::ng-deep input.InputTravelTimeElement,
+::ng-deep input.InputTravelTimeElementHighlighted {
+  padding: 6px;
+  width: 64px;
+  height: 32px;
+  border: 0px solid var(--sbb-background-color);
+  text-align: center;
+  margin: 2px;
+  min-height: 30px;
+}
+
+::ng-deep input.InputElement:read-only {
+  color: lightgray;
+}
+
+::ng-deep input.InputTravelTimeElement:read-only {
+  color: lightgray;
+}
+
+::ng-deep input.InputTravelTimeElementHighlighted {
+  background: $COLOR_Edit;
+  color: white;
+}
+
+::ng-deep input.InputTravelTimeElementHighlighted:read-only {
+  color: lightgray;
+}
+
+::ng-deep .ButtonPlus {
+  width: 26px;
+  height: 30px;
+  border: 0px;
+  text-align: center;
+  padding-left: 1px;
+  padding-top: 1px;
+  margin: 3px;
+  background-color: var(--sbb-background-color);
+  outline: none;
+  cursor: pointer;
+}
+
+::ng-deep .ButtonPlus:hover {
+  background-color: $COLOR_MUTED_SILVER;
+}
+
+::ng-deep .ButtonMinus {
+  width: 26px;
+  height: 30px;
+  border: 0px;
+  text-align: center;
+  padding-right: 1px;
+  padding-top: 1px;
+  margin: 3px;
+  background-color: var(--sbb-background-color);
+  outline: none;
+  cursor: pointer;
+}
+
+::ng-deep .ButtonMinus:hover {
+  background-color: $COLOR_MUTED_SILVER;
+}
+
+::ng-deep .ButtonTravelTimeLock {
+  width: 31px;
+  height: 31px;
+}
+
+::ng-deep .ButtonLock {
+  width: 63px;
+  height: 31px;
+  text-align: center;
+}
+
+::ng-deep button.warning {
+  background-color: var(--sbb-header-lean-background-color);
+  border: none;
+  color: $COLOR_Warning;
+  text-align: center;
+  width: 350px;
+}
+
+::ng-deep input.NumberOfStopsInputButtonPlusMinus {
+  width: 32px;
+  height: 30px;
+  min-width: 30px;
+  max-width: 30px;
+  border: 0px;
+  text-align: center;
+  padding-left: 1px;
+  padding-top: 1px;
+  margin: 1px;
+  background-color: var(--sbb-background-color);
+  outline: none;
+  cursor: pointer;
+}
+
+::ng-deep input.NumberOfStopsInputButtonPlusMinus:hover {
+  background-color: $COLOR_MUTED_SILVER;
+}
+
+::ng-deep path.edgeLineTitle {
+  stroke: lightgray;
+  stroke-width: 1px;
+}
+
+::ng-deep text.InputNumberOfStopsButtonPlusMinus {
+  font-size: 18px;
+}
+
+::ng-deep svg.InputNumberOfStopsButtonPlusMinus:hover {
+  background-color: $COLOR_MUTED_SILVER;
+}
+
+::ng-deep button.FunctionButton {
+  background-color: var(--sbb-background-color);
+  border-style: hidden;
+  padding: 2px 0px 0px 0;
+  margin: 0;
+}
+
+::ng-deep button.FunctionButton:hover {
+  background-color: var(--COLOR_TRANSITION_GRAYEDOUT);
+}
+
+::ng-deep button.FunctionButton:active {
+  background-color: $COLOR_MUTED_SILVER;
+}
+
+::ng-deep div.sbb-dialog-content.sbb-scrollbar.EditTrainrunSectionDialogTabContent {
+  border-style: none;
+  min-height: 250px;
+  max-height: 250px;
+  padding-top: 30px;
+  padding-bottom: 0px;
+}
+
+::ng-deep div.EditTrainrunDialogTabFooter {
+  border-style: none;
+  padding: 0 15px 0 0;
+  max-height: 48px;
+  min-height: 48px;
+}
+
+::ng-deep div.EditTrainrunSectionDialogTabContent.readonly {
+  pointer-events: none;
+}
+
+::ng-deep div.EditTrainrunDialogTabFooter.readonly {
+  pointer-events: none;
+  opacity: 0.5;
+}

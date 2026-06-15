@@ -1,0 +1,114 @@
+@use "../../../variables" as *;
+@use "../rastering/definitions" as *;
+@use "../dialogs/trainrun-and-section-dialog/trainrun-tab/trainrun-tab.component";
+
+::ng-deep .TrainrunDialog.EditorToolButton {
+  max-width: none;
+  min-height: 38px;
+  margin-bottom: 16px;
+}
+
+::ng-deep .TrainrunDialog.EditorToolButton:active {
+}
+
+::ng-deep .SummaryTitle {
+  margin-top: $interComponentSpacingSmall;
+  margin-bottom: $innerComponentSpacing;
+  padding: 0 $innerComponentSpacing;
+}
+
+::ng-deep button.NetzgrafikButton {
+  border-radius: 10px;
+  border: 1px;
+  height: 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  border-style: solid;
+  font-family: "SBBWeb Light", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+::ng-deep button.NetzgrafikButton:hover {
+}
+
+::ng-deep button.NetzgrafikButton:active {
+}
+
+::ng-deep button.NetzgrafikButton:disabled {
+}
+
+::ng-deep .sbb-expansion-panel-body h4:first-child {
+  margin-top: 0;
+}
+
+::ng-deep .sbb-accordion .sbb-expansion-panel {
+  border-left: none;
+  border-right: none;
+
+  &:not(:last-of-type) {
+    border-bottom: none;
+  }
+
+  .sbb-expansion-panel-header,
+  .sbb-expansion-panel-body {
+    padding-left: $innerComponentSpacing;
+  }
+
+  .sbb-expansion-panel-header.sbb-expanded::after {
+    width: auto;
+    left: $innerComponentSpacing;
+    right: 16px;
+  }
+
+  .sbb-expansion-panel-body {
+    padding-bottom: $interComponentSpacingSmall;
+  }
+
+  &.sbb-expanded {
+    margin-bottom: 0;
+  }
+}
+
+::ng-deep button.FilterSetting {
+  margin-right: $buttonHeight;
+  min-width: 20%;
+  min-height: 43px;
+  max-height: 43px;
+  margin-top: 3px;
+  margin-bottom: 3px;
+
+  color: black;
+  text-decoration: none;
+
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 16px;
+
+  &.selected {
+  }
+
+  &.add_button {
+  }
+
+  &.function {
+    min-width: 40px;
+    max-width: 40px;
+  }
+}
+
+::ng-deep .FilterSetting:active {
+}
+
+.sbb-filtersetting-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sbb-filtersetting-chip-group > * {
+  flex: 1 1 160px;
+}
+
+::ng-deep .FilterSetting.function:active {
+  color: red;
+}

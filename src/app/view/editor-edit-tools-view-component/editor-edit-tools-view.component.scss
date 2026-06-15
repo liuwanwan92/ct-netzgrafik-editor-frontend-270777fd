@@ -1,0 +1,81 @@
+@use "./../../view/editor-properties-view-component/editor-properties-view.component.scss";
+@use "./../../view/editor-filter-view/editor-filter-view.component.scss";
+@use "./../../view/dialogs/trainrun-and-section-dialog/trainrun-tab/trainrun-tab.component.scss";
+@use "../rastering/definitions" as *;
+
+::ng-deep .TrainrunDialog.EditorToolButton {
+  background: $COLOR_Default;
+  border: $COLOR_Default;
+  color: white;
+  max-width: none;
+  min-height: 38px;
+  margin-bottom: 16px;
+}
+
+::ng-deep .TrainrunDialog.EditorToolButton:active {
+  background: lightgrey;
+  color: $COLOR_Default;
+  border: lightgrey;
+}
+
+::ng-deep .filterable-label-drop-container {
+  width: 423px;
+  min-width: 423px;
+  max-width: 423px;
+  margin: 0px 0px 0px 0px;
+  display: inline-block;
+  vertical-align: top;
+  flex-wrap: wrap;
+}
+
+::ng-deep .filterable-label-labelgroup-block {
+  display: block;
+  width: 100%;
+}
+
+::ng-deep .filterable-label-labelgroup-drop-list {
+  border: none;
+  fill: whitesmoke;
+  min-height: 64px;
+  width: 373px;
+  min-width: 373px;
+  max-width: 373px;
+  background: var(--sbb-header-lean-border-bottom-color);
+  border-radius: 4px;
+  overflow: hidden;
+  float: left;
+  padding: 10px;
+  margin: 5px 0px 5px 0px;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+::ng-deep .filterable-label-labelgroup-delete {
+  float: right;
+  width: 44px;
+  padding: 10px 0px 10px 0px;
+  margin: 5px 0px 5px 0px;
+}
+
+::ng-deep .sbb-icon.LabelAddGroupButton:hover {
+  background-color: $COLOR_MUTED_SILVER;
+}
+
+::ng-deep button.filterable-label-grp-delete-add-button-button {
+  border: none;
+  fill: white;
+  min-height: 44px;
+  max-width: 44px;
+  background: var(--sbb-expansion-panel-background-color-open);
+  border-radius: 4px;
+}
+
+::ng-deep button.filterable-label-grp-delete-add-button-button:hover {
+  fill: whitesmoke;
+  background: var(--sbb-expansion-panel-background-color);
+}
+
+::ng-deep .TrainrunDialog.EditorToolButton.disabled {
+  background: var(--sbb-expansion-panel-background-color);
+  color: lightgray;
+}

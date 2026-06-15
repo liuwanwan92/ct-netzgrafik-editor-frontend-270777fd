@@ -1,0 +1,23 @@
+@use "./../../view/editor-properties-view-component/editor-properties-view.component.scss";
+@use "./../../view/editor-filter-view/editor-filter-view.component.scss";
+@use "./../../view/dialogs/trainrun-and-section-dialog/trainrun-tab/trainrun-tab.component.scss";
+@use "../rastering/definitions" as *;
+
+::ng-deep .TrainrunDialog.EditorToolButton {
+  background: $COLOR_Default;
+  border: $COLOR_Default;
+  color: white;
+  max-width: none;
+  min-height: 38px;
+  margin-bottom: 16px;
+}
+
+::ng-deep .TrainrunDialog.EditorToolButton:active {
+  background: lightgrey;
+  color: $COLOR_Default;
+  border: lightgrey;
+}
+
+.link-reset {
+  vertical-align: initial;
+}
